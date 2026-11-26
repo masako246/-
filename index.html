@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ランダム名言ジェネレーター</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      color: #333;
+    }
+    #quote {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #444;
+      min-height: 80px;
+      margin-bottom: 30px;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      font-size: 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background: #5a6fd1;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>ランダム名言ジェネレーター</h1>
+    <p id="quote">ここに名言が表示されます</p>
+    <button onclick="showQuote()">新しい名言を表示</button>
+  </div>
+
+  <script>
+    const quotes = [
+      "千里の道も一歩から。",
+      "失敗は成功の母である。",
+      "今日できることを明日に延ばすな。",
+      "継続は力なり。",
+      "人間は考える葦である。",
+      "学問に王道なし。",
+      "石の上にも三年。",
+      "努力は必ず報われる。"
+    ];
+
+    function showQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      document.getElementById('quote').textContent = quotes[randomIndex];
+    }
+
+    // ページ読み込み時にも表示
+    showQuote();
+  </script>
+</body>
+</html>
